@@ -1,17 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Sparkles, BookOpen, Code2, LayoutDashboard, CreditCard, 
-  User, CheckCircle, Flame, Trophy, Play, Terminal, Send, 
-  Search, Filter, Star, Clock, ArrowLeft, RefreshCw, X, 
-  Menu, ChevronLeft, Lock, Award, Check, AlertCircle, Cpu, ShieldCheck
-} from 'lucide-react';
-import { 
-  MOCK_COURSES, MOCK_LESSONS, MOCK_PERSONAS, MOCK_PRICING_PLANS, 
-  AI_SUGGESTED_PROMPTS, FAQ_ITEMS 
-} from './data/mockData';
-import { Course, Lesson, Persona, PricingPlan, ChatMessage, Transaction } from './types';
+import React from 'react';
+import { Sparkles, Code2, ShieldCheck, CheckCircle, AlertCircle } from 'lucide-react';
+import { Persona, PricingPlan, Transaction } from './types';
+import { MOCK_COURSES, MOCK_LESSONS, MOCK_PERSONAS, MOCK_PRICING_PLANS, FAQ_ITEMS } from './data/mockData';
 
-// Components
 import { PersonaSwitcher } from './components/PersonaSwitcher';
 import { Navbar } from './components/Navbar';
 import { CatalogPage } from './components/CatalogPage';
@@ -19,116 +10,41 @@ import { DashboardPage } from './components/DashboardPage';
 import { LessonPage } from './components/LessonPage';
 import { CloudIDEPage } from './components/CloudIDEPage';
 import { PricingPage } from './components/PricingPage';
+import { useAppState } from './hooks/useAppState';
 
 export default function App() {
-  const [currentPersona, setCurrentPersona] = useState<Persona>(MOCK_PERSONAS[0]); // Danial by default
-  const [currentRoute, setCurrentRoute] = useState<string>('catalog');
-  const [selectedCourseId, setSelectedCourseId] = useState<string>('c1');
-  const [selectedLessonId, setSelectedLessonId] = useState<string>('l1');
-  const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'info' | 'error' } | null>(null);
-  
-  // App state
-  const [userXp, setUserXp] = useState<number>(currentPersona.xp);
-  const [userStreak, setUserStreak] = useState<number>(currentPersona.streak);
-  const [enrolledCourses, setEnrolledCourses] = useState<string[]>(['c1', 'c2']);
-  const [completedLessons, setCompletedLessons] = useState<string[]>(['l1']);
-  const [transactions, setTransactions] = useState<Transaction[]>([
-    {
-      id: 'tx-1',
-      planName: 'اشتراک پایه (Starter)',
-      amount: 199000,
-      currency: 'تومان',
-      date: '۱۴۰۳/۰۸/۱۰',
-      status: 'success'
-    }
-  ]);
+  const {
+    currentPersona,
+    currentRoute,
+    selectedCourseId,
+    selectedLessonId,
+    toastMessage,
+    userXp,
+    userStreak,
+    enrolledCourses,
+    completedLessons,
+    transactions,
+    setSelectedCourseId,
+    setSelectedLessonId,
+    navigateTo,
+    showToast,
+    handleSwitchPersona,
+    handleEnrollCourse,
+    handleCompleteLesson,
+    handleSubscribePlan,
+  } = useAppState();
 
-  // Handle hash-based routing
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#/', '') || 'catalog';
-      if (hash.startsWith('lesson/')) {
-        const lessonId = hash.replace('lesson/', '');
-        setSelectedLessonId(lessonId);
-        setCurrentRoute('lesson');
-      } else if (hash === 'catalog' || hash === 'dashboard' || hash === 'ide' || hash === 'pricing') {
-        setCurrentRoute(hash);
-      } else {
-        setCurrentRoute('catalog');
-      }
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    if (!window.location.hash) {
-      window.location.hash = '#/catalog';
-    } else {
-      handleHashChange();
-    }
-
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  const navigateTo = (route: string) => {
-    window.location.hash = `#/${route}`;
-  };
-
-  const showToast = (text: string, type: 'success' | 'info' | 'error' = 'success') => {
-    setToastMessage({ text, type });
-    setTimeout(() => {
-      setToastMessage(null);
-    }, 4000);
-  };
-
-  const handleSwitchPersona = (persona: Persona) => {
-    setCurrentPersona(persona);
-    setUserXp(persona.xp);
-    setUserStreak(persona.streak);
-    showToast(`تغییر کاربر به: ${persona.name} (${persona.roleTitle})`, 'info');
-  };
-
-  const handleEnrollCourse = (courseId: string) => {
-    if (!enrolledCourses.includes(courseId)) {
-      setEnrolledCourses([...enrolledCourses, courseId]);
-      setUserXp(prev => prev + 150);
-      showToast('ثبت‌نام در دوره با موفقیت انجام شد! +۱۵۰ امتیاز', 'success');
-    }
-  };
-
-  const handleCompleteLesson = (lessonId: string) => {
-    if (!completedLessons.includes(lessonId)) {
-      setCompletedLessons([...completedLessons, lessonId]);
-      setUserXp(prev => prev + 50);
-      showToast('درس تکمیل شد! امتیاز XP شما افزایش یافت.', 'success');
-    }
-  };
-
-  const handleSubscribePlan = (plan: PricingPlan) => {
-    const newTx: Transaction = {
-      id: `tx-${Date.now()}`,
-      planName: plan.name,
-      amount: plan.priceNumber,
-      currency: 'تومان',
-      date: new Date().toLocaleDateString('fa-IR'),
-      status: 'success'
-    };
-    setTransactions([newTx, ...transactions]);
-    setUserXp(prev => prev + 500);
-    showToast(`خرید موفق اشتراک "${plan.name}"! خوش آمدید.`, 'success');
-  };
-
-  // Render current view
   const renderCurrentView = () => {
     switch (currentRoute) {
       case 'catalog':
         return (
           <CatalogPage 
             courses={MOCK_COURSES} 
-            enrolledCourses={enrolledCourses}
-            onEnroll={handleEnrollCourse}
-            onStartLesson={(courseId) => {
-              setSelectedCourseId(courseId);
+            onSelectCourse={(course) => {
+              setSelectedCourseId(course.id);
               navigateTo('lesson');
             }}
+            activePersona={currentPersona}
           />
         );
       case 'dashboard':
@@ -147,6 +63,7 @@ export default function App() {
               setSelectedCourseId(id);
               navigateTo('lesson');
             }}
+            onOpenIDE={() => navigateTo('ide')}
           />
         );
       case 'lesson':
@@ -158,6 +75,7 @@ export default function App() {
             onCompleteLesson={handleCompleteLesson}
             completedLessons={completedLessons}
             onOpenIDE={() => navigateTo('ide')}
+            onBack={() => navigateTo('catalog')}
           />
         );
       case 'ide':
@@ -180,12 +98,11 @@ export default function App() {
         return (
           <CatalogPage 
             courses={MOCK_COURSES} 
-            enrolledCourses={enrolledCourses}
-            onEnroll={handleEnrollCourse}
-            onStartLesson={(courseId) => {
-              setSelectedCourseId(courseId);
+            onSelectCourse={(course) => {
+              setSelectedCourseId(course.id);
               navigateTo('lesson');
             }}
+            activePersona={currentPersona}
           />
         );
     }
@@ -212,11 +129,11 @@ export default function App() {
 
       {/* Main Navigation Bar */}
       <Navbar 
-        currentRoute={currentRoute} 
-        onNavigate={navigateTo} 
-        userXp={userXp}
-        userStreak={userStreak}
-        persona={currentPersona}
+        currentTab={currentRoute} 
+        setCurrentTab={(tab) => navigateTo(tab)} 
+        personas={{ danial: MOCK_PERSONAS[0], sara: MOCK_PERSONAS[1] }}
+        activePersona={currentPersona}
+        onSwitchPersona={handleSwitchPersona}
       />
 
       {/* Main Content Area */}
@@ -234,14 +151,14 @@ export default function App() {
               </div>
               <span className="font-bold text-xl tracking-tight text-white">DaniX<span className="text-[#0EA5E9]">.ir</span></span>
             </div>
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-slate-300 text-sm leading-relaxed">
               پلتفرم آموزش برنامه‌نویسی پایتون و هوش مصنوعی مخصوص نوجوانان (۱۴ تا ۱۸ سال). یادگیری بدون گرامر خسته‌کننده با دستیار هوش مصنوعی DaniX AI.
             </p>
           </div>
 
           <div>
             <h4 className="font-bold text-white mb-4">دسترسی سریع</h4>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li><button onClick={() => navigateTo('catalog')} className="hover:text-[#0EA5E9] transition-colors">کاتالوگ دوره‌ها</button></li>
               <li><button onClick={() => navigateTo('dashboard')} className="hover:text-[#0EA5E9] transition-colors">داشبورد یادگیرنده</button></li>
               <li><button onClick={() => navigateTo('ide')} className="hover:text-[#0EA5E9] transition-colors">محیط کدنویسی ابری و DaniX AI</button></li>
@@ -251,7 +168,7 @@ export default function App() {
 
           <div>
             <h4 className="font-bold text-white mb-4">پرسونا‌های فعال</h4>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#0EA5E9]"></span>
                 دانیال پرورش (۱۴ ساله - عاشق گیم و پایتون)
@@ -265,11 +182,11 @@ export default function App() {
 
           <div>
             <h4 className="font-bold text-white mb-4">نماد اعتماد و گارانتی</h4>
-            <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+            <p className="text-xs text-slate-300 mb-4 leading-relaxed">
               تمام دوره‌ها دارای ضمانت یادگیری و پشتیبانی آنلاین از طریق دستیار هوش مصنوعی DaniX AI هستند.
             </p>
             <div className="flex items-center gap-3">
-              <div className="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2 text-xs text-slate-300">
+              <div className="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2 text-xs text-slate-200">
                 <ShieldCheck className="w-5 h-5 text-[#0EA5E9]" />
                 <span>گواهینامه رسمی پایان دوره پایتون و هوش مصنوعی</span>
               </div>
@@ -277,7 +194,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400">
           <p>© ۱۴۰۳ پلتفرم آموزشی DaniX. تمامی حقوق محفوظ است.</p>
           <p className="mt-2 sm:mt-0">توسعه یافته با استانداردهای مدرن آموزشی و هوش مصنوعی ⚡</p>
         </div>

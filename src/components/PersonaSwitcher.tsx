@@ -7,12 +7,14 @@ interface PersonaSwitcherProps {
   onSwitch: (p: Persona) => void;
 }
 
-export const PersonaSwitcher: React.FC<PersonaSwitcherProps> = ({ personas, activePersona = {}, onSwitch }) => {
+export const PersonaSwitcher: React.FC<PersonaSwitcherProps> = ({ personas = {} as any, activePersona = {} as any, onSwitch }) => {
+  const personaList = personas ? Object.values(personas) : [];
   return (
     <div className="flex items-center gap-2 bg-sky-900/40 p-1.5 rounded-2xl border border-sky-400/30">
       <span className="text-xs text-sky-200 hidden md:inline px-2">انتخاب پروفایل:</span>
-      {Object.values(personas).map((p) => {
-        const isActive = activePersona.id === p.id;
+      {personaList.map((p: any) => {
+        if (!p) return null;
+        const isActive = activePersona && activePersona.id === p.id;
         return (
           <button
             key={p.id}
