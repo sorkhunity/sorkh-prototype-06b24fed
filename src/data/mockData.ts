@@ -1,230 +1,197 @@
-import { Persona, Course, Lesson, PricingPlan, ChatMessage, Transaction } from './types';
+import { Course, Lesson, PricingPlan, Persona } from '../types';
 
-export const COURSE_CATEGORIES: Record<string, string> = {
-  python: 'پایتون مقدماتی و پیشرفته',
-  ai: 'هوش مصنوعی و یادگیری ماشین',
-  telegram: 'ساخت ربات تلگرام',
-  game: 'بازی‌سازی با پایتون'
-};
-
-export const COURSE_LEVELS: Record<string, string> = {
-  beginner: 'مقدماتی',
-  intermediate: 'متوسط',
-  advanced: 'پیشرفته'
-};
-
-export const TRANSACTION_STATUSES: Record<string, string> = {
-  success: 'موفق',
-  failed: 'ناموفق'
-};
-
-export const MOCK_PERSONAS: Record<'danial' | 'sara', Persona> = {
+export const personas: Record<'danial' | 'sara', Persona> = {
   danial: {
     id: 'danial',
     name: 'دانیال پرورش',
     age: 14,
-    role: 'دانش‌آموز پایه هشتم (عاشق گیم و پایتون)',
-    avatar: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
-    bio: 'سلام! من دانیالم و می‌خوام یاد بگیرم چطور بازی‌های ویدیویی خودم رو با پایتون بسازم.',
+    role: 'بازی‌ساز نوجوان',
+    avatar: '/__l5e/assets-v1/d020c4ee-6d67-45a9-9b78-5888ba632b03/prototype-gaming.jpg',
+    bio: 'عاشق ساخت بازی‌های پایتونی بدون حفظ کردن گرامرهای خسته‌کننده! سریع و مستقیم سراغ کدنویسیه گیم می‌ره.',
     streak: 12,
-    xp: 1250,
-    level: 'برنامه‌نویس سطح ۳',
-    activeCourseId: 'course-1'
+    xp: 2450,
+    level: 'کدباز سطح ۳',
+    activeCourseId: 'course-1',
   },
   sara: {
     id: 'sara',
     name: 'سارا مهدوی',
     age: 16,
-    role: 'دانش‌آموز پایه دهم (هوش مصنوعی و ربات)',
-    avatar: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
-    bio: 'سلام! من سارام و به هوش مصنوعی، مدل‌های زبانی و ساخت ربات‌های هوشمند تلگرام علاقه دارم.',
-    streak: 15,
-    xp: 1420,
-    level: 'برنامه‌نویس سطح ۴',
-    activeCourseId: 'course-2'
-  }
+    role: 'هوش‌مصنوعی‌کار و طراح ربات',
+    avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+    bio: 'علاقه‌مند به هوش مصنوعی، ساخت چت‌بات‌های تلگرام پیشرفته و پروژه‌های هوشمند با APIهای واقعی.',
+    streak: 19,
+    xp: 4120,
+    level: 'مهندس هوش جوان',
+    activeCourseId: 'course-2',
+  },
 };
 
-export const MOCK_COURSES: Course[] = [
+export const samplePricingPlans: PricingPlan[] = [
+  {
+    id: 'plan-free',
+    name: 'نسخه شروع آزاد',
+    price: '۰',
+    period: 'ماهانه',
+    description: 'دسترسی اولیه به مباحث مقدماتی و محیط ابری سبک.',
+    features: ['دسترسی به ۳ درس اول هر دوره', 'اجرای کد در محیط ابری ساده', 'عضویت در انجمن نوجوانان کدهایار'],
+  },
+  {
+    id: 'plan-pro',
+    name: 'پرو کریتور (پیشنهادی)',
+    price: '۳۹۹,۰۰۰',
+    period: 'ماهانه',
+    description: 'کامل‌ترین اشتراک برای یادگیری حرفه‌ای پایتون و ساخت ربات.',
+    isRecommended: true,
+    features: [
+      'دسترسی کامل به تمام دوره‌ها و پروژه‌های گیم و هوش مصنوعی',
+      'دستیار هوش مصنوعی نامحدود DaniX AI',
+      'محیط ابری پیشرفته با خروجی اندروید و تلگرام',
+      'پشتیبانی اختصاصی و رفع اشکال ویدیوئی',
+    ],
+  },
+  {
+    id: 'plan-vip',
+    name: 'کلوب مربی‌برتر VIP',
+    price: '۸۹۰,۰۰۰',
+    period: 'ماهانه',
+    description: 'مناسب دانش‌آموزانی که می‌خواهند مستقیماً با استاد مانیتور مشترک داشته باشند.',
+    features: [
+      'تمام امکانات پلان پرو',
+      'جلسه مشاوره خصوصی هفتگی ۱ به ۱',
+      'بررسی و اصلاح کدهای پروژه نهایی توسط اساتید',
+      'گواهی‌نامه معتبر بین‌المللی پایان دوره',
+    ],
+  },
+];
+
+export const sampleCourses: Course[] = [
   {
     id: 'course-1',
-    title: 'صفر تا صد پایتون با رویکرد ساخت بازی',
-    category: 'game',
-    description: 'یادگیری پایتون از پایه با ساخت ۵ بازی جذاب مثل مار، تیک‌تاک‌توی و پونگ بدون گرامر خسته‌کننده.',
-    longDescription: 'در این دوره نوجوانان عزیز یاد می‌گیرند که چطور متغیرها، حلقه‌ها و توابع پایتون را مستقیماً در ساخت بازی‌های مهیج به کار بگیرند. همراه با دستیار هوش مصنوعی DaniX برای رفع اشکال آنی کدها.',
-    level: 'beginner',
-    duration: '۱۲ ساعت آموزشی',
-    lessonsCount: 24,
+    title: 'پایتون و بازیسازی با پایتون (مخصوص گیمرها)',
+    category: 'python',
+    description: 'یادگیری سریع پایتون با ساخت ۳ بازی مهیج (مار، پینگ‌پنگ و ماجراجویی فضایی) بدون حفظ کردن فرمول‌ها.',
+    longDescription: 'در این دوره دانیال و دوستانش یاد می‌گیرند چطور با چند خط کد ساده‌ی پایتون، بازی‌های تعاملی بسازند. تمرکز روی منطق بازی‌سازی است نه تئوری خسته‌کننده.',
+    level: 'مقدماتی',
+    duration: '۴ ساعت',
+    lessonsCount: 16,
     rating: 4.9,
     studentsCount: 1420,
-    image: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
-    instructor: 'مهندس آرش راد',
-    badge: 'محبوب‌ترین نوجوانان',
-    tags: ['پایتون', 'بازی‌سازی', 'پروژه‌محور']
+    image: '/__l5e/assets-v1/d020c4ee-6d67-45a9-9b78-5888ba632b03/prototype-gaming.jpg',
+    instructor: 'استاد آریا راد',
+    badge: 'محبوب دانیال',
+    tags: ['پایتون', 'بازی‌سازی', 'پروژه محور'],
   },
   {
     id: 'course-2',
-    title: 'هوش مصنوعی و ساخت ربات تلگرام با پایتون',
+    title: 'ساخت ربات هوشمند تلگرام با هوش مصنوعی',
     category: 'ai',
-    description: 'آشنایی با هوش مصنوعی و ساخت دستیار تلگرامی هوشمند با استفاده از API های مدرن.',
-    longDescription: 'آیا می‌خواهید ربات تلگرامی بسازید که به پیام‌ها پاسخ هوشمند بدهد؟ در این دوره با کتابخانه‌های پایتون و هوش مصنوعی آشنا می‌شوید.',
-    level: 'intermediate',
-    duration: '۱۰ ساعت آموزشی',
-    lessonsCount: 18,
-    rating: 4.8,
+    description: 'ساخت چت‌بات اختصاصی تلگرام که به سوالات کاربران با کمک هوش مصنوعی و پایتون پاسخ می‌دهد.',
+    longDescription: 'سارا در این دوره یاد می‌گیرد چطور ربات تلگرام را به پایگاه داده و هوش مصنوعی متصل کند تا مثل یک دستیار واقعی عمل کند.',
+    level: 'متوسط',
+    duration: '۶ ساعت',
+    lessonsCount: 22,
+    rating: 4.95,
     studentsCount: 980,
-    image: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
-    instructor: 'دکتر نیما صبوری',
-    badge: 'پرفروش‌ترین',
-    tags: ['هوش مصنوعی', 'تلگرام', 'پایتون پیشرفته']
+    image: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+    instructor: 'دکتر سارا تهرانی',
+    badge: 'محبوب سارا',
+    tags: ['هوش مصنوعی', 'تلگرام', 'پایتون پیشرفته'],
   },
   {
     id: 'course-3',
-    title: 'مبانی هوش مصنوعی و تفکر الگوریتمی',
+    title: 'هوش مصنوعی مقدماتی و ساخت نقاشی با هوش مصنوعی',
     category: 'ai',
-    description: 'درک عمیق هوش مصنوعی، یادگیری ماشین به زبان ساده و ساخت اولین مدل دسته‌بندی تصاویر.',
-    longDescription: 'یک شروع فوق‌العاده برای نوجوانانی که می‌خواهند بدانند هوش مصنوعی چطور کار می‌کند و چطور می‌توانند از مدل‌های هوش مصنوعی در پروژه‌های خود استفاده کنند.',
-    level: 'beginner',
-    duration: '۸ ساعت آموزشی',
-    lessonsCount: 15,
-    rating: 4.9,
-    studentsCount: 1150,
+    description: 'آشنایی با شبکه‌های عصبی، الگوریتم‌های یادگیری ماشین و ساخت ابزار تولید تصویر با کدهای پایتون.',
+    longDescription: 'دوره فوق‌العاده برای ورود به دنیای هوش مصنوعی مولد (Generative AI) و درک نحوه کار مدل‌های هوشمند.',
+    level: 'مقدماتی',
+    duration: '۵ ساعت',
+    lessonsCount: 18,
+    rating: 4.8,
+    studentsCount: 2150,
+    image: '/__l5e/assets-v1/73aaeffc-03f6-4dd8-b652-a097efe0b551/prototype-healthcare.jpg',
+    instructor: 'مهندس نیما افشار',
+    tags: ['هوش مصنوعی', 'تصویرساز', 'پایتون'],
+  },
+  {
+    id: 'course-4',
+    title: 'اپلیکیشن‌سازی موبایل با پایتون و Kivy',
+    category: 'python',
+    description: 'چگونه کدهایی که نوشتیم را به اپلیکیشن اندروید و آیفون تبدیل کنیم و روی گوشی تست کنیم.',
+    longDescription: 'یادگیری ساخت رابط کاربری گرافیکی (GUI) و تبدیل اسکریپت‌های پایتون به اپ‌های قابل نصب روی گوشی.',
+    level: 'متوسط',
+    duration: '۷ ساعت',
+    lessonsCount: 24,
+    rating: 4.75,
+    studentsCount: 740,
     image: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
-    instructor: 'استاد پرنیا خسروی',
-    tags: ['هوش مصنوعی', 'الگوریتم', 'مقدماتی']
-  }
+    instructor: 'استاد آریا راد',
+    tags: ['موبایل اپ', 'رابط کاربری', 'پایتون'],
+  },
 ];
 
-export const MOCK_LESSONS: Lesson[] = [
+export const sampleLessons: Lesson[] = [
   {
-    id: 'les-1',
+    id: 'l-1',
     courseId: 'course-1',
-    title: 'فصل ۱: آشنایی با محیط کدنویسی و متغیرها در پایتون',
+    title: 'مقدمه: چرا پایتون با وایب کدینگ انقدر باحاله؟',
+    duration: '۸ دقیقه',
+    completed: true,
+    type: 'video',
+    contentSnippet: 'در این ویدیو یاد می‌گیرید بدون حفظ کردن گرامرهای سخت، چطور اولین برنامه پایتون را اجرا کنید.',
+  },
+  {
+    id: 'l-2',
+    courseId: 'course-1',
+    title: 'ساخت متغیرها و اسکوربورد بازی مار',
+    duration: '۱۴ دقیقه',
+    completed: true,
+    type: 'coding',
+    contentSnippet: 'کدنویسی متغیر امتیاز و سرعت حرکت مار در محیط ابری DaniX.',
+  },
+  {
+    id: 'l-3',
+    courseId: 'course-1',
+    title: 'مدیریت کلیدهای جهت‌نما برای کنترل مار',
+    duration: '۱۸ دقیقه',
+    completed: false,
+    type: 'video',
+    contentSnippet: 'اتصال رویدادهای کیبورد به حرکت شخصیت بازی با کتابخانه Pygame.',
+  },
+  {
+    id: 'l-4',
+    courseId: 'course-1',
+    title: 'پروژه نهایی: مونتاژ کامل بازی اسنیک',
     duration: '۲۵ دقیقه',
-    completed: true,
-    type: 'video',
-    contentSnippet: 'در این درس یاد می‌گیریم چطور اولین متغیر خود را در پایتون تعریف کنیم و مقدارش را چاپ کنیم.'
-  },
-  {
-    id: 'les-2',
-    courseId: 'course-1',
-    title: 'فصل ۲: ساخت بازی مار (Snake Game) با کتابخانه پایتون',
-    duration: '۴۵ دقیقه',
-    completed: true,
-    type: 'coding',
-    contentSnippet: 'نوشتن منطق حرکت مار، برخورد با دیوار و افزایش امتیاز با کمک DaniX AI.'
-  },
-  {
-    id: 'les-3',
-    courseId: 'course-1',
-    title: 'فصل ۳: شرط‌ها و تصمیم‌گیری در بازی‌ها',
-    duration: '۳۰ دقیقه',
     completed: false,
-    type: 'quiz',
-    contentSnippet: 'بررسی شرط‌های if و else برای کنترل باخت و برد در بازی پونگ.'
-  },
-  {
-    id: 'les-4',
-    courseId: 'course-2',
-    title: 'فصل ۱: اتصال به Telegram Bot API با پایتون',
-    duration: '۳۵ دقیقه',
-    completed: true,
     type: 'coding',
-    contentSnippet: 'ساخت توکن ربات از طریق BotFather و نوشتن اولین اسکریپت دریافت پیام.'
+    contentSnippet: 'تکمیل کدهای بازی، رفع باگ با کمک چت‌بات DaniX AI و ثبت رکورد امتیاز.',
   },
-  {
-    id: 'les-5',
-    courseId: 'course-2',
-    title: 'فصل ۲: ادغام هوش مصنوعی برای پاسخ خودکار',
-    duration: '۵۰ دقیقه',
-    completed: false,
-    type: 'video',
-    contentSnippet: 'ارسال درخواست به مدل هوش مصنوعی و بازگرداندن پاسخ به کاربر در تلگرام.'
-  }
 ];
 
-export const MOCK_PRICING_PLANS: PricingPlan[] = [
-  {
-    id: 'plan-1',
-    name: 'اشتراک ماهانه وایب کدینگ',
-    price: '۲۹۹,۰۰۰',
-    period: 'ماهانه',
-    description: 'دسترسی کامل به تمامی دوره‌های پایتون و هوش مصنوعی برای شروع یادگیری سریع.',
-    features: [
-      'دسترسی به تمام دوره‌های پایتون و هوش مصنوعی',
-      'دستیار هوش مصنوعی DaniX AI (نامحدود)',
-      'گواهینامه رسمی پایان دوره',
-      'محیط کدنویسی ابری زنده'
-    ]
-  },
-  {
-    id: 'plan-2',
-    name: 'اشتراک VIP سالانه (پیشنهاد ویژه نوجوانان)',
-    price: '۱,۹۹۰,۰۰۰',
-    period: 'سالانه',
-    description: 'بهترین انتخاب برای تسلط کامل بر برنامه‌نویسی، هوش مصنوعی و ربات‌سازی با ۴۰٪ تخفیف.',
-    isRecommended: true,
-    badge: 'پرفروش‌ترین',
-    features: [
-      'دسترسی VIP به تمام دوره‌ها و آپدیت‌های آینده',
-      'دستیار هوش مصنوعی اختصاصی DaniX VIP',
-      'جلسات رفع اشکال زنده ماهانه با اساتید',
-      'گواهینامه بین‌المللی قابل ترجمه',
-      'ارسال هدیه پکیج استیکر وایب کدینگ'
-    ]
-  },
-  {
-    id: 'plan-3',
-    name: 'دوره تک‌محصولی پایتون و گیم',
-    price: '۶۹0,000',
-    period: 'دائمی',
-    description: 'خرید یکجای دوره بازی‌سازی با پایتون با دسترسی مادام‌العمر.',
-    features: [
-      'دسترسی دائمی به دوره بازی‌سازی',
-      'پشتیبانی هوش مصنوعی ۳ ماهه',
-      'پروژه‌های عملی آماده'
-    ]
-  }
+export const MOCK_COURSES = sampleCourses;
+export const MOCK_LESSONS = sampleLessons;
+export const MOCK_PERSONAS = Object.values(personas);
+export const MOCK_PRICING_PLANS = samplePricingPlans;
+
+export const AI_SUGGESTED_PROMPTS = [
+  'چطور با ۵ خط کد یک مار سخنگو بسازم؟',
+  'چطور خطای SyntaxError پایتون رو رفع کنم؟',
+  'فرق بین متغیر و لیست در پایتون چیه؟',
+  'چطور ربات تلگرام رو به هوش مصنوعی وصل کنم؟'
 ];
 
 export const FAQ_ITEMS = [
   {
-    question: 'آیا برای شروع یادگیری در DaniX نیاز به دانش قبلی برنامه‌نویسی دارم؟',
-    answer: 'اصلاً! تمام دوره‌های ما از صفر و به زبان ساده برای نوجوانان طراحی شده‌اند و هیچ نیازی به پیش‌نیاز نیست.'
+    q: 'آیا برای شروع نیاز به دانستن ریاضی دارم؟',
+    a: 'اصلاً! در دنیای وایب کدینگ ما با منطق بازی و ساخت چیزهای جالب سروکار داریم نه فرمول‌های خسته‌کننده مدرسه.'
   },
   {
-    question: 'دستیار هوش مصنوعی DaniX AI چطور به من کمک می‌کند؟',
-    answer: 'هنگام کدنویسی در محیط ابری، هر جا به مشکل بخورید یا خطایی دریافت کنید، DaniX AI مثل یک معلم خصوصی آن را تحلیل می‌کند و راه حل را به شما نشان می‌دهد.'
+    q: 'این دوره مناسب چه سنی است؟',
+    a: 'عمدتاً نوجوانان ۱۳ تا ۱۸ سال، اما هر کسی که دوست دارد بدون دردسر پایتون یاد بگیرد می‌تواند شرکت کند.'
   },
   {
-    question: 'آیا در پایان دوره مدرک دریافت می‌کنیم؟',
-    answer: 'بله! پس از اتمام پروژه‌ها و تایید نهایی کدهای شما، گواهینامه معتبر پایان دوره DaniX صادر می‌شود.'
-  }
-];
-
-export const MOCK_TRANSACTIONS: Transaction[] = [
-  {
-    id: 'tx-1',
-    planName: 'اشتراک VIP سالانه',
-    amount: '۱,۹۹۰,۰۰۰ تومان',
-    date: '۱۴۰۳/۰۹/۱۵',
-    status: 'success',
-    personaName: 'دانیال پرورش'
-  },
-  {
-    id: 'tx-2',
-    planName: 'اشتراک ماهانه وایب کدینگ',
-    amount: '۲۹۹,۰۰۰ تومان',
-    date: '۱۴۰۳/۰۹/۲۰',
-    status: 'success',
-    personaName: 'سارا مهدوی'
-  },
-  {
-    id: 'tx-3',
-    planName: 'دوره تک‌محصولی پایتون و گیم',
-    amount: '۶۹۰,۰۰۰ تومان',
-    date: '۱۴۰۳/۰۹/۲۲',
-    status: 'failed',
-    personaName: 'آریا رضایی'
+    q: 'آیا نیاز به نصب نرم‌افزار سنگین روی کامپیوتر است؟',
+    a: 'خیر! محیط ابری ابریشم (Cloud IDE) مستقیماً درون مرورگر اجرا می‌شود و حتی روی تبلت و گوشی هم کار می‌کند.'
   }
 ];

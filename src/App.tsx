@@ -118,11 +118,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-50 text-[#113300] font-sans rtl selection:bg-[#113300] selection:text-white" dir="rtl">
+    <div className="min-h-dvh flex flex-col bg-slate-50 text-[#090D16] font-sans rtl selection:bg-[#0EA5E9] selection:text-white" dir="rtl">
       {/* Top Brand Notification Bar / Persona Switcher */}
-      <div className="bg-[#113300] text-white px-4 py-2 text-xs flex flex-wrap justify-between items-center border-b border-white/10">
+      <div className="bg-[#090D16] text-white px-4 py-2 text-xs flex flex-wrap justify-between items-center border-b border-white/10">
         <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 bg-[#113300] px-2.5 py-0.5 rounded-full text-white font-medium">
+          <span className="flex items-center gap-1.5 bg-[#0284C7] px-2.5 py-0.5 rounded-full text-white font-medium">
             <Sparkles className="w-3.5 h-3.5" />
             وایب کدینگ DaniX
           </span>
@@ -151,14 +151,14 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#113300] text-white border-t border-white/10 pt-12 pb-8 px-4 sm:px-8 mt-auto">
+      <footer className="bg-[#090D16] text-white border-t border-white/10 pt-12 pb-8 px-4 sm:px-8 mt-auto">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#113300] to-[#113300] flex items-center justify-center shadow-md">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0284C7] to-[#0EA5E9] flex items-center justify-center shadow-md">
                 <Code2 className="w-5 h-5 text-white" />
               </div>
-              <span className="font-bold text-xl tracking-tight text-white">DaniX<span className="text-[#113300]">.ir</span></span>
+              <span className="font-bold text-xl tracking-tight text-white">DaniX<span className="text-[#0EA5E9]">.ir</span></span>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed">
               پلتفرم آموزش برنامه‌نویسی پایتون و هوش مصنوعی مخصوص نوجوانان (۱۴ تا ۱۸ سال). یادگیری بدون گرامر خسته‌کننده با دستیار هوش مصنوعی DaniX AI.
@@ -168,10 +168,10 @@ export default function App() {
           <div>
             <h4 className="font-bold text-white mb-4">دسترسی سریع</h4>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><button onClick={() => navigateTo('catalog')} className="hover:text-[#113300] transition-colors">کاتالوگ دوره‌ها</button></li>
-              <li><button onClick={() => navigateTo('dashboard')} className="hover:text-[#113300] transition-colors">داشبورد یادگیرنده</button></li>
-              <li><button onClick={() => navigateTo('ide')} className="hover:text-[#113300] transition-colors">محیط کدنویسی ابری و DaniX AI</button></li>
-              <li><button onClick={() => navigateTo('pricing')} className="hover:text-[#113300] transition-colors">تعرفه اشتراک‌ها</button></li>
+              <li><button onClick={() => navigateTo('catalog')} className="hover:text-[#0EA5E9] transition-colors">کاتالوگ دوره‌ها</button></li>
+              <li><button onClick={() => navigateTo('dashboard')} className="hover:text-[#0EA5E9] transition-colors">داشبورد یادگیرنده</button></li>
+              <li><button onClick={() => navigateTo('ide')} className="hover:text-[#0EA5E9] transition-colors">محیط کدنویسی ابری و DaniX AI</button></li>
+              <li><button onClick={() => navigateTo('pricing')} className="hover:text-[#0EA5E9] transition-colors">تعرفه اشتراک‌ها</button></li>
             </ul>
           </div>
 
@@ -179,11 +179,11 @@ export default function App() {
             <h4 className="font-bold text-white mb-4">پرسونا‌های فعال</h4>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#113300]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#0EA5E9]"></span>
                 دانیال پرورش (۱۴ ساله - عاشق گیم و پایتون)
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#113300]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#0284C7]"></span>
                 سارا مهدوی (۱۶ ساله - هوش مصنوعی و تلگرام)
               </li>
             </ul>
@@ -196,7 +196,7 @@ export default function App() {
             </p>
             <div className="flex items-center gap-3">
               <div className="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2 text-xs text-slate-200">
-                <ShieldCheck className="w-5 h-5 text-[#113300]" />
+                <ShieldCheck className="w-5 h-5 text-[#0EA5E9]" />
                 <span>گواهینامه رسمی پایان دوره پایتون و هوش مصنوعی</span>
               </div>
             </div>
@@ -214,10 +214,10 @@ export default function App() {
         <div className="fixed bottom-6 start-6 z-50 animate-bounce duration-300">
           <div className={`px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium border ${
             toastMessage.type === 'success' 
-              ? 'bg-[#113300] text-white border-[#113300]' 
+              ? 'bg-[#0284C7] text-white border-[#0EA5E9]' 
               : toastMessage.type === 'error'
               ? 'bg-rose-600 text-white border-rose-500'
-              : 'bg-[#113300] text-white border-[#113300]'
+              : 'bg-[#090D16] text-white border-[#0284C7]'
           }`}>
             {toastMessage.type === 'success' ? <CheckCircle className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
             <span>{toastMessage.text}</span>
