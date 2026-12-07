@@ -52,7 +52,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({ course = {}, lessons = [
       <div className="flex items-center justify-between bg-white px-6 py-4 rounded-2xl border border-sky-100 shadow-sm">
         <button
           onClick={onBack}
-          className="flex items-center gap-2 text-xs font-bold text-sky-700 hover:text-[#0284C7] transition-all"
+          className="flex items-center gap-2 text-xs font-bold text-sky-700 hover:text-[#113300] transition-all"
         >
           <ArrowRight className="w-4 h-4" />
           <span>بازگشت به داشبورد</span>
@@ -95,7 +95,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({ course = {}, lessons = [
               </span>
               <button
                 onClick={onOpenIDE}
-                className="px-5 py-2.5 bg-[#0284C7] text-white rounded-xl font-bold text-xs shadow hover:bg-sky-700 transition-all flex items-center gap-2"
+                className="px-5 py-2.5 bg-[#113300] text-white rounded-xl font-bold text-xs shadow hover:bg-sky-700 transition-all flex items-center gap-2"
               >
                 <Code className="w-4 h-4" />
                 <span>تمرین در محیط کدنویسی</span>
@@ -118,7 +118,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({ course = {}, lessons = [
                     onClick={() => setSelectedLesson(lesson)}
                     className={`p-3.5 rounded-2xl flex items-center justify-between cursor-pointer transition-all border ${
                       isSelected
-                        ? 'bg-sky-50 border-[#0284C7] shadow-sm'
+                        ? 'bg-sky-50 border-[#113300] shadow-sm'
                         : 'bg-white border-sky-100 hover:bg-sky-50/50'
                     }`}
                   >
@@ -161,7 +161,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({ course = {}, lessons = [
                   <div
                     className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
                       m.sender === 'user'
-                        ? 'bg-[#0284C7] text-white rounded-tr-none'
+                        ? 'bg-[#113300] text-white rounded-tr-none'
                         : 'bg-sky-900 text-sky-100 rounded-tl-none border border-sky-700'
                     }`}
                   >
