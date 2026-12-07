@@ -4,7 +4,10 @@ import { MOCK_PERSONAS, MOCK_COURSES, MOCK_LESSONS } from '../data/mockData';
 
 export function useAppState() {
   const [currentPersona, setCurrentPersona] = useState<Persona>(MOCK_PERSONAS[0]);
-  const [currentRoute, setCurrentRoute] = useState<string>('dashboard');
+  const [currentRoute, setCurrentRoute] = useState<string>(() => {
+    const hash = window.location.hash.replace('#', '');
+    return hash || 'dashboard';
+  });
   const [selectedCourseId, setSelectedCourseId] = useState<string>(MOCK_COURSES[0].id);
   const [selectedLessonId, setSelectedLessonId] = useState<string>(MOCK_LESSONS[0].id);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'info' | 'error' } | null>(null);
