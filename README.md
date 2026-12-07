@@ -1,2 +1,8 @@
-# sorkh-prototype-06b24fed
-آموزش هوش مصنوعی ساخت سیستم های هوشمند و — built with Sorkh.app
+# آموزش هوش مصنوعی ساخت سیستم های هوشمند و
+
+Built with Sorkh.app Make.
+
+```
+npm install
+npm run dev
+```
