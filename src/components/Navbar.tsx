@@ -1,7 +1,6 @@
 import React from 'react';
 import { Persona } from '../types';
-import { PersonaSwitcher } from './PersonaSwitcher';
-import { Sparkles, Code2, BookOpen, Terminal, Crown, Flame, ShieldAlert } from 'lucide-react';
+import { Sparkles, Code2, BookOpen, Terminal, Crown, ShieldAlert, Flame, Zap } from 'lucide-react';
 import OrganizationServices from './OrganizationServices';
 
 interface NavbarProps {
@@ -12,7 +11,7 @@ interface NavbarProps {
   onSwitchPersona: (p: Persona) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, personas, activePersona = { streak: 12 }, onSwitchPersona }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, personas, activePersona = { streak: 12, name: 'کاربر' }, onSwitchPersona }) => {
   const navItems = [
     { id: 'dashboard', label: 'داشبورد من', icon: Sparkles },
     { id: 'catalog', label: 'کورس‌ها و وایب‌ها', icon: BookOpen },
@@ -62,18 +61,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, perso
           })}
         </div>
 
-        {/* Right side persona & streak */}
+        {/* Right side active profile icon badge */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div className="hidden sm:flex items-center gap-1.5 bg-sky-950/30 px-3 py-1.5 rounded-xl border border-white/15 text-xs font-bold shrink-0 text-white shadow-inner">
             <Flame className="w-4 h-4 text-amber-300 fill-amber-300 animate-bounce" />
             <span>{activePersona?.streak || 12} روز</span>
           </div>
-          <div className="shrink-0">
-            <PersonaSwitcher
-              personas={personas}
-              activePersona={activePersona}
-              onSwitch={onSwitchPersona}
-            />
+          <div className="flex items-center gap-2 bg-sky-950/30 px-3 py-1.5 rounded-xl border border-white/15 text-xs font-bold text-white shadow-inner" title={activePersona?.name}>
+            <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center border border-white/40">
+              <Zap className="w-3.5 h-3.5 text-amber-300" />
+            </div>
+            <span className="hidden sm:inline">{activePersona?.name || 'دانش‌آموز'}</span>
           </div>
         </div>
       </div>
