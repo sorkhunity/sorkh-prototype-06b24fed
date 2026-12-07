@@ -131,10 +131,46 @@ export const sampleLessons: Lesson[] = [
   },
 ];
 
-export const MOCK_COURSES = sampleCourses;
+export const MOCK_PRICING_PLANS = samplePricingPlans;
 export const MOCK_LESSONS = sampleLessons;
 export const MOCK_PERSONAS = Object.values(personas);
-export const MOCK_PRICING_PLANS = samplePricingPlans;
+export const samplePricingPlans: PricingPlan[] = [
+  {
+    id: 'plan-free',
+    name: 'نسخه شروع آزاد',
+    price: '۰',
+    period: 'ماهانه',
+    description: 'دسترسی اولیه به مباحث مقدماتی و محیط ابری سبک.',
+    features: ['دسترسی به ۳ درس اول هر دوره', 'اجرای کد در محیط ابری ساده', 'عضویت در انجمن نوجوانان کدهایار'],
+  },
+  {
+    id: 'plan-pro',
+    name: 'پرو کریتور (پیشنهادی)',
+    price: '۳۹۹,۰۰۰',
+    period: 'ماهانه',
+    description: 'کامل‌ترین اشتراک برای یادگیری حرفه‌ای پایتون و ساخت ربات.',
+    isRecommended: true,
+    features: [
+      'دسترسی کامل به تمام دوره‌ها و پروژه‌های گیم و هوش مصنوعی',
+      'دستیار هوش مصنوعی نامحدود DaniX AI',
+      'محیط ابری پیشرفته با خروجی اندروید و تلگرام',
+      'پشتیبانی اختصاصی و رفع اشکال ویدیوئی',
+    ],
+  },
+  {
+    id: 'plan-vip',
+    name: 'کلوب مربی‌برتر VIP',
+    price: '۸۹0,۰۰۰',
+    period: 'ماهانه',
+    description: 'مناسب دانش‌آموزانی که می‌خواهند مستقیماً با استاد مانیتور مشترک داشته باشند.',
+    features: [
+      'تمام امکانات پلان پرو',
+      'جلسه مشاوره خصوصی هفتگی ۱ به ۱',
+      'بررسی و اصلاح کدهای پروژه نهایی توسط اساتید',
+      'گواهی‌نامه معتبر بین‌المللی پایان دوره',
+    ],
+  },
+];
 export const AI_SUGGESTED_PROMPTS = [
   'چطور با ۵ خط کد یک مار سخنگو بسازم؟',
   'چطور خطای SyntaxError پایتون رو رفع کنم؟',
