@@ -15,7 +15,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ activePersona = {}
   return (
     <div className="space-y-8 pb-16">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-l from-sky-600 via-sky-500 to-[#0EA5E9] rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden border border-sky-300/30">
+      <div className="bg-gradient-to-l from-sky-600 via-sky-500 to-[#113300] rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden border border-sky-300/30">
         <div className="absolute left-0 bottom-0 opacity-15 w-96 h-96 rounded-full bg-white blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-5">
@@ -65,7 +65,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ activePersona = {}
               <Sparkles className="w-5 h-5 text-amber-500" />
               <h2 className="text-base font-black text-sky-950">دوره در حال یادگیری شما</h2>
             </div>
-            <span className="text-xs font-bold text-[#0284C7] bg-sky-50 px-3 py-1 rounded-xl">
+            <span className="text-xs font-bold text-[#113300] bg-sky-50 px-3 py-1 rounded-xl">
               پیشرفت: ۶۵٪
             </span>
           </div>
@@ -84,7 +84,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ activePersona = {}
                 <h3 className="text-base font-black text-sky-950 line-clamp-1">{activeCourse.title}</h3>
                 <p className="text-xs text-sky-700/80 line-clamp-2">{activeCourse.description}</p>
                 <div className="w-full bg-sky-200 h-2 rounded-full overflow-hidden">
-                  <div className="bg-[#0284C7] h-full w-[65%] rounded-full"></div>
+                  <div className="bg-[#113300] h-full w-[65%] rounded-full"></div>
                 </div>
               </div>
             </div>
@@ -94,7 +94,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ activePersona = {}
             <span className="text-xs text-sky-600 font-medium">درس بعدی: مدیریت کلیدهای جهت‌نما</span>
             <button
               onClick={() => onSelectCourse?.(activeCourse)}
-              className="px-6 py-3 bg-[#0284C7] hover:bg-sky-700 text-white rounded-2xl font-bold text-xs shadow-md transition-all flex items-center gap-2"
+              className="px-6 py-3 bg-[#113300] hover:bg-sky-700 text-white rounded-2xl font-bold text-xs shadow-md transition-all flex items-center gap-2"
             >
               <PlayCircle className="w-4 h-4" />
               <span>ادامه یادگیری</span>
@@ -148,7 +148,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ activePersona = {}
                 <h3 className="font-black text-sm text-sky-950 line-clamp-1">{course.title}</h3>
                 <p className="text-xs text-sky-600 line-clamp-2">{course.description}</p>
               </div>
-              <div className="px-5 pb-5 pt-0 flex items-center justify-between text-xs font-bold text-[#0284C7]">
+              <div className="px-5 pb-5 pt-0 flex items-center justify-between text-xs font-bold text-[#113300]">
                 <span>مشاهده جزئیات</span>
                 <ArrowLeft className="w-4 h-4" />
               </div>

@@ -1,46 +1,47 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Code2, BookOpen, LayoutDashboard, Terminal, CreditCard, Shield, Sparkles, User, Award, Flame, Calendar, X, CheckCircle2 } from 'lucide-react';
 import { Persona } from '../types';
-import { Sparkles, Code2, BookOpen, Terminal, Crown, ShieldAlert, Flame, Zap } from 'lucide-react';
-import OrganizationServices from './OrganizationServices';
+import { OrganizationServices } from './OrganizationServices';
 
 interface NavbarProps {
   currentTab: string;
   setCurrentTab: (tab: string) => void;
-  personas: Record<'danial' | 'sara', Persona>;
+  personas: Record<string, Persona>;
   activePersona: Persona;
-  onSwitchPersona: (p: Persona) => void;
+  onSwitchPersona: (id: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, personas, activePersona = { streak: 12, name: 'کاربر' }, onSwitchPersona }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, personas, activePersona, onSwitchPersona }) => {
+  const [showProfileModal, setShowProfileModal] = useState(false);
+
   const navItems = [
-    { id: 'dashboard', label: 'داشبورد من', icon: Sparkles },
-    { id: 'catalog', label: 'کورس‌ها و وایب‌ها', icon: BookOpen },
-    { id: 'ide', label: 'کدنویس ابری DaniX', icon: Terminal },
-    { id: 'pricing', label: 'خرید اشتراک', icon: Crown },
-    { id: 'admin', label: 'پنل مدیریت', icon: ShieldAlert },
+    { id: 'catalog', label: 'کاتالوگ دوره‌ها', icon: BookOpen },
+    { id: 'dashboard', label: 'داشبورد من', icon: LayoutDashboard },
+    { id: 'lesson', label: 'درس‌نامه', icon: Code2 },
+    { id: 'ide', label: 'محیط ابری و DaniX AI', icon: Terminal },
+    { id: 'pricing', label: 'تعرفه اشتراک', icon: CreditCard },
+    { id: 'admin', label: 'مدیریت و ثبت‌نام‌ها', icon: Shield },
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0EA5E9] text-white shadow-md border-b border-sky-400/30 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-        {/* Brand Logo & Title */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            onClick={() => setCurrentTab?.('dashboard')}
-            className="flex items-center gap-2.5 group focus:outline-none text-right"
-          >
-            <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-white/35 group-hover:scale-105 transition-transform shadow-inner shrink-0">
-              <Code2 className="w-6 h-6 text-white" />
+    <header className="sticky top-0 z-40 bg-[#113300] shadow-lg border-b border-white/10 text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        
+        {/* Brand Logo & Slogan */}
+        <div className="flex items-center gap-3 cursor-pointer" onClick={() => setCurrentTab?.('catalog')}>
+          <div className="w-11 h-11 rounded-2xl bg-[#113300] flex items-center justify-center shadow-md border border-white/20">
+            <Code2 className="w-6 h-6 text-[#113300]" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-black text-xl tracking-tight text-white">DaniX<span className="text-[#113300] bg-white/20 px-1.5 py-0.5 rounded text-xs ms-1">پایتون نوجوانان</span></span>
             </div>
-            <div>
-              <span className="font-black text-base sm:text-lg tracking-tight block leading-tight text-white">DaniX Code</span>
-              <span className="text-[10px] text-sky-100 font-medium tracking-wide block">پایتون و هوش مصنوعی</span>
-            </div>
-          </button>
+            <p className="text-xs text-slate-100 hidden sm:block">یادگیری پایتون و هوش مصنوعی بدون گرامر خسته‌کننده</p>
+          </div>
         </div>
 
-        {/* Desktop Nav Links */}
-        <div className="hidden lg:flex items-center gap-1.5 bg-sky-950/25 p-1.5 rounded-2xl border border-white/15 shadow-inner">
+        {/* Navigation Links (Desktop) */}
+        <nav className="hidden lg:flex items-center gap-1 bg-[#113300]/30 p-1.5 rounded-2xl border border-white/10">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentTab === item.id;
@@ -48,36 +49,42 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, perso
               <button
                 key={item.id}
                 onClick={() => setCurrentTab?.(item.id)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
                   isActive
-                    ? 'bg-white text-[#0EA5E9] shadow-md'
-                    : 'text-white/90 hover:bg-white/15'
+                    ? 'bg-[#113300] text-white shadow-md'
+                    : 'text-white/80 hover:text-white hover:bg-white/10'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#113300]' : 'text-white/70'}`} />
                 <span>{item.label}</span>
               </button>
             );
           })}
-        </div>
+        </nav>
 
-        {/* Right side active profile icon badge */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="hidden sm:flex items-center gap-1.5 bg-sky-950/30 px-3 py-1.5 rounded-xl border border-white/15 text-xs font-bold shrink-0 text-white shadow-inner">
-            <Flame className="w-4 h-4 text-amber-300 fill-amber-300 animate-bounce" />
-            <span>{activePersona?.streak || 12} روز</span>
-          </div>
-          <div className="flex items-center gap-2 bg-sky-950/30 px-3 py-1.5 rounded-xl border border-white/15 text-xs font-bold text-white shadow-inner" title={activePersona?.name}>
-            <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center border border-white/40">
-              <Zap className="w-3.5 h-3.5 text-amber-300" />
+        {/* Right side: Profile modal trigger & Organization Services */}
+        <div className="flex items-center gap-3">
+          <OrganizationServices />
+
+          {/* Profile & Subscription Duration Trigger */}
+          <button
+            onClick={() => setShowProfileModal(true)}
+            className="flex items-center gap-2.5 bg-[#113300] px-3.5 py-2 rounded-2xl border border-white/20 hover:border-white/40 transition-all shadow-md group"
+            title="مشاهده مشخصات و مدت زمان اشتراک"
+          >
+            <div className="w-8 h-8 rounded-xl bg-[#113300] flex items-center justify-center text-white font-bold overflow-hidden border border-white/30">
+              <User className="w-4 h-4" />
             </div>
-            <span className="hidden sm:inline">{activePersona?.name || 'دانش‌آموز'}</span>
-          </div>
+            <div className="text-start hidden sm:block">
+              <div className="text-xs font-bold text-white group-hover:text-[#113300] transition-colors">{activePersona?.name || 'دانیال پرورش'}</div>
+              <div className="text-[10px] text-sky-200">اشتراک پرو • ۲۲ روز باقیمانده</div>
+            </div>
+          </button>
         </div>
       </div>
 
-      {/* Mobile bottom / secondary nav */}
-      <div className="lg:hidden flex items-center justify-around bg-sky-950/90 border-t border-sky-400/20 px-2 py-2">
+      {/* Mobile Nav Bar Below Header */}
+      <div className="flex lg:hidden overflow-x-auto px-4 py-2 bg-[#113300] border-t border-white/10 gap-2 no-scrollbar">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
@@ -85,17 +92,115 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, perso
             <button
               key={item.id}
               onClick={() => setCurrentTab?.(item.id)}
-              className={`flex flex-col items-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all ${
-                isActive ? 'text-white bg-sky-600 shadow' : 'text-sky-200 hover:text-white'
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
+                isActive
+                  ? 'bg-[#113300] text-white shadow'
+                  : 'text-white/90 hover:bg-white/10'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
               <span>{item.label}</span>
             </button>
           );
         })}
       </div>
-      <OrganizationServices business="آموزش هوش مصنوعی ساخت سیستم های هوشمند و" />
+
+      {/* Profile & Subscription Duration Modal */}
+      {showProfileModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-[#113300] text-white border border-white/20 rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200" dir="rtl">
+            <button
+              onClick={() => setShowProfileModal(false)}
+              className="absolute top-5 left-5 text-slate-400 hover:text-white bg-white/5 p-2 rounded-xl transition-colors"
+              aria-label="بستن"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#113300] to-[#113300] flex items-center justify-center text-white shadow-lg border border-white/20">
+                <User className="w-8 h-8" />
+              </div>
+              <div>
+                <h3 className="text-lg font-black text-white">{activePersona?.name || 'دانیال پرورش'}</h3>
+                <p className="text-xs text-[#113300] font-medium mt-0.5">{activePersona?.role || 'بازی‌ساز نوجوان'}</p>
+                <div className="inline-flex items-center gap-1.5 bg-white/10 px-2 py-0.5 rounded-lg text-[11px] text-slate-300 mt-2">
+                  <Sparkles className="w-3 h-3 text-[#113300]" />
+                  <span>{activePersona?.level || 'کدباز سطح ۳'}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Subscription Duration Box */}
+            <div className="bg-gradient-to-r from-[#113300]/20 to-[#113300]/20 border border-[#113300]/30 rounded-2xl p-4 mb-6">
+              <div className="flex justify-between items-center mb-3">
+                <span className="text-xs text-sky-200 font-medium flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4 text-[#113300]" />
+                  وضعیت اشتراک فعال
+                </span>
+                <span className="bg-[#113300] text-[#113300] px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+                  پرو کریتور
+                </span>
+              </div>
+              
+              <div className="space-y-2 text-xs text-slate-300">
+                <div className="flex justify-between py-1 border-b border-white/10">
+                  <span className="text-slate-400">تاریخ شروع اشتراک:</span>
+                  <span className="font-bold text-white">۱۴۰۳/۱۰/۰۱</span>
+                </div>
+                <div className="flex justify-between py-1 border-b border-white/10">
+                  <span className="text-slate-400">تاریخ انقضا:</span>
+                  <span className="font-bold text-white">۱۴۰۳/۱۱/۰۱</span>
+                </div>
+                <div className="flex justify-between py-1">
+                  <span className="text-slate-400">مدت باقیمانده:</span>
+                  <span className="font-bold text-[#113300] bg-[#113300]/10 px-2 py-0.5 rounded">۲۲ روز از ۳۰ روز</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                  <Flame className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-[11px] text-slate-400">استریک یادگیری</div>
+                  <div className="text-sm font-bold text-white">{activePersona?.streak || 12} روز متوالی</div>
+                </div>
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-[#113300]/20 text-[#113300] flex items-center justify-center">
+                  <Award className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-[11px] text-slate-400">امتیاز کل (XP)</div>
+                  <div className="text-sm font-bold text-white">{activePersona?.xp || 2450} XP</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <button
+                onClick={() => {
+                  setShowProfileModal(false);
+                  setCurrentTab?.('pricing');
+                }}
+                className="flex-1 bg-[#113300] hover:bg-[#113300]/80 text-white font-bold py-2.5 rounded-xl text-xs transition-colors shadow-lg"
+              >
+                تمدید یا ارتقای اشتراک
+              </button>
+              <button
+                onClick={() => setShowProfileModal(false)}
+                className="px-4 bg-white/10 hover:bg-white/20 text-white font-medium py-2.5 rounded-xl text-xs transition-colors"
+              >
+                بستن
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

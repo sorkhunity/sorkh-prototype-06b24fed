@@ -108,7 +108,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" dir="rtl">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#113300] to-[#113300] rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
         <div className="absolute -left-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div>
@@ -141,7 +141,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-slate-500">کل کاربران ثبت‌نامی</span>
-            <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#113300] flex items-center justify-center font-bold">
               <Users className="w-5 h-5" />
             </div>
           </div>
@@ -203,7 +203,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
             onClick={() => setActiveTab('users')}
             className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap flex items-center gap-2 ${
               activeTab === 'users'
-                ? 'bg-[#0284C7] text-white shadow-md shadow-sky-500/20'
+                ? 'bg-[#113300] text-white shadow-md shadow-sky-500/20'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -214,7 +214,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
             onClick={() => setActiveTab('purchases')}
             className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap flex items-center gap-2 ${
               activeTab === 'purchases'
-                ? 'bg-[#0284C7] text-white shadow-md shadow-sky-500/20'
+                ? 'bg-[#113300] text-white shadow-md shadow-sky-500/20'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -225,7 +225,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
             onClick={() => setActiveTab('courses')}
             className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap flex items-center gap-2 ${
               activeTab === 'courses'
-                ? 'bg-[#0284C7] text-white shadow-md shadow-sky-500/20'
+                ? 'bg-[#113300] text-white shadow-md shadow-sky-500/20'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -242,7 +242,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="جستجوی کاربر، ایمیل یا طرح..."
-            className="w-full pr-10 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:bg-white transition-all"
+            className="w-full pr-10 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#113300] focus:bg-white transition-all"
           />
         </div>
       </div>
@@ -292,7 +292,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
                         <span className="px-2.5 py-1 bg-amber-50 text-amber-700 font-bold text-xs rounded-lg border border-amber-200">
                           {user.xp} XP
                         </span>
-                        <span className="px-2 py-1 bg-sky-50 text-[#0284C7] font-semibold text-xs rounded-lg">
+                        <span className="px-2 py-1 bg-sky-50 text-[#113300] font-semibold text-xs rounded-lg">
                           🔥 {user.streak} روز
                         </span>
                       </div>
@@ -308,7 +308,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
                     <td className="py-4 px-4 text-center">
                       <button 
                         onClick={() => showToast?.(`پروفایل ${user.name} بارگذاری شد.`, 'info')}
-                        className="p-2 text-slate-400 hover:text-[#0284C7] hover:bg-sky-50 rounded-lg transition-all"
+                        className="p-2 text-slate-400 hover:text-[#113300] hover:bg-sky-50 rounded-lg transition-all"
                         title="مشاهده جزئیات"
                       >
                         <Eye className="w-4 h-4" />
@@ -346,7 +346,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
                 <tr className="hover:bg-slate-50/80 transition-colors">
                   <td className="py-4 px-4 font-mono text-xs text-slate-500">#TX-94821</td>
                   <td className="py-4 px-4 font-bold text-slate-900">{personas.danial.name}</td>
-                  <td className="py-4 px-4 font-semibold text-[#0284C7]">اشتراک سالانه Pro Creator (تخفیف ویژه نوجوانان)</td>
+                  <td className="py-4 px-4 font-semibold text-[#113300]">اشتراک سالانه Pro Creator (تخفیف ویژه نوجوانان)</td>
                   <td className="py-4 px-4 font-black text-slate-900">۳۹۹,۰۰۰ تومان</td>
                   <td className="py-4 px-4 text-xs text-slate-500">۱۴۰۳/۰۹/۱۵</td>
                   <td className="py-4 px-4">
@@ -359,7 +359,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
                 <tr className="hover:bg-slate-50/80 transition-colors">
                   <td className="py-4 px-4 font-mono text-xs text-slate-500">#TX-88320</td>
                   <td className="py-4 px-4 font-bold text-slate-900">{personas.sara.name}</td>
-                  <td className="py-4 px-4 font-semibold text-[#0284C7]">اشتراک ماهانه هوش مصنوعی و پایتون</td>
+                  <td className="py-4 px-4 font-semibold text-[#113300]">اشتراک ماهانه هوش مصنوعی و پایتون</td>
                   <td className="py-4 px-4 font-black text-slate-900">۹۹,۰۰۰ تومان</td>
                   <td className="py-4 px-4 text-xs text-slate-500">۱۴۰۳/۰۹/۱۰</td>
                   <td className="py-4 px-4">
@@ -372,7 +372,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
                 <tr className="hover:bg-slate-50/80 transition-colors">
                   <td className="py-4 px-4 font-mono text-xs text-slate-500">#TX-71209</td>
                   <td className="py-4 px-4 font-bold text-slate-900">آریا رضایی</td>
-                  <td className="py-4 px-4 font-semibold text-[#0284C7]">دوره تخصصی ساخت ربات تلگرام با پایتون</td>
+                  <td className="py-4 px-4 font-semibold text-[#113300]">دوره تخصصی ساخت ربات تلگرام با پایتون</td>
                   <td className="py-4 px-4 font-black text-slate-900">۲۴۹,۰۰۰ تومان</td>
                   <td className="py-4 px-4 text-xs text-slate-500">۱۴۰۳/۰۹/۱۲</td>
                   <td className="py-4 px-4">
@@ -386,7 +386,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
                   <tr key={tx.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-4 px-4 font-mono text-xs text-slate-500">#{tx.id}</td>
                     <td className="py-4 px-4 font-bold text-slate-900">{tx.personaName}</td>
-                    <td className="py-4 px-4 font-semibold text-[#0284C7]">{tx.planName}</td>
+                    <td className="py-4 px-4 font-semibold text-[#113300]">{tx.planName}</td>
                     <td className="py-4 px-4 font-black text-slate-900">{tx.amount}</td>
                     <td className="py-4 px-4 text-xs text-slate-500">{tx.date}</td>
                     <td className="py-4 px-4">
@@ -410,7 +410,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
               <div className="h-40 relative overflow-hidden bg-slate-900">
                 <img src={course.image} alt={course.title} className="w-full h-full object-cover opacity-90" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                <span className="absolute top-3 right-3 bg-[#0284C7] text-white px-3 py-1 rounded-full text-xs font-bold">
+                <span className="absolute top-3 right-3 bg-[#113300] text-white px-3 py-1 rounded-full text-xs font-bold">
                   {course.level}
                 </span>
                 <h4 className="absolute bottom-3 right-3 left-3 text-white font-bold text-base leading-tight">
@@ -424,14 +424,14 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
                   </p>
                   <div className="flex items-center justify-between text-xs text-slate-600 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                     <span>مدرس: {course.instructor}</span>
-                    <span className="font-bold text-[#0284C7]">{course.studentsCount} دانش‌آموز</span>
+                    <span className="font-bold text-[#113300]">{course.studentsCount} دانش‌آموز</span>
                   </div>
                 </div>
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                   <span className="text-xs font-bold text-emerald-600">وضعیت: فعال و در حال تدریس</span>
                   <button 
                     onClick={() => showToast?.(`ویرایش دوره‌ی "${course.title}" باز شد.`, 'info')}
-                    className="px-3 py-1.5 bg-sky-50 text-[#0284C7] hover:bg-[#0284C7] hover:text-white rounded-lg text-xs font-bold transition-all"
+                    className="px-3 py-1.5 bg-sky-50 text-[#113300] hover:bg-[#113300] hover:text-white rounded-lg text-xs font-bold transition-all"
                   >
                     مدیریت دوره
                   </button>
