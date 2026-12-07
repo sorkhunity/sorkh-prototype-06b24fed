@@ -133,7 +133,7 @@ export const sampleLessons: Lesson[] = [
 
 export const MOCK_COURSES = sampleCourses;
 export const MOCK_LESSONS = sampleLessons;
-export const MOCK_PERSONAS = personas;
+export const MOCK_PERSONAS = Object.values(personas);
 export const MOCK_PRICING_PLANS = samplePricingPlans;
 export const AI_SUGGESTED_PROMPTS = [
   'چطور با ۵ خط کد یک مار سخنگو بسازم؟',
