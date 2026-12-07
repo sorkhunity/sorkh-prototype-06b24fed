@@ -33,31 +33,34 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
   const [activeTab, setActiveTab] = useState<'users' | 'purchases' | 'courses'>('users');
   const [statusFilter, setStatusFilter] = useState<string>('all');
 
+  const danial = personas?.danial || { name: 'دانیال پرورش', xp: 1250, streak: 12, avatar: '' };
+  const sara = personas?.sara || { name: 'سارا مهدوی', xp: 1420, streak: 15, avatar: '' };
+
   // Registered users list based on personas and activity
   const allUsers = [
     {
       id: 'usr-1',
-      name: personas.danial.name,
+      name: danial.name,
       email: 'danial.coder@danix.ir',
       role: 'دانش‌آموز پایه هشتم (گیم و پایتون)',
-      xp: personas.danial.xp,
-      streak: personas.danial.streak,
+      xp: danial.xp,
+      streak: danial.streak,
       enrolledCount: enrolledCourses.length,
       joinedDate: '۱۴۰۳/۰۶/۱۰',
       status: 'فعال',
-      avatar: personas.danial.avatar,
+      avatar: danial.avatar,
     },
     {
       id: 'usr-2',
-      name: personas.sara.name,
+      name: sara.name,
       email: 'sara.ai@danix.ir',
-      role: 'دانش‌آموز پایه دهم (هش‌م مصنوعی و ربات تلگرام)',
-      xp: personas.sara.xp,
-      streak: personas.sara.streak,
+      role: 'دانش‌آموز پایه دهم (هوش مصنوعی و ربات تلگرام)',
+      xp: sara.xp,
+      streak: sara.streak,
       enrolledCount: 2,
       joinedDate: '۱۴۰۳/۰۷/۰۱',
       status: 'فعال',
-      avatar: personas.sara.avatar,
+      avatar: sara.avatar,
     },
     {
       id: 'usr-3',
