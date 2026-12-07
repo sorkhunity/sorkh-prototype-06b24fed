@@ -69,7 +69,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
       enrolledCount: 1,
       joinedDate: '۱۴۰۳/۰۹/۱۲',
       status: 'فعال',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+      avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
     },
     {
       id: 'usr-4',
@@ -81,7 +81,7 @@ export const AdminPanelPage: React.FC<AdminPanelPageProps> = ({ personas = {}, t
       enrolledCount: 1,
       joinedDate: '۱۴۰۳/۰۹/۲۰',
       status: 'فعال',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
+      avatar: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
     }
   ];
 

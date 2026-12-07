@@ -9,7 +9,7 @@ import { CatalogPage } from './components/CatalogPage';
 import { DashboardPage } from './components/DashboardPage';
 import { LessonPage } from './components/LessonPage';
 import { CloudIDEPage } from './components/CloudIDEPage';
-import { PricingPage } from './components/PricingPage';
+import { AdminPanelPage } from './components/AdminPanelPage';
 import { useAppState } from './hooks/useAppState';
 
 export default function App() {
@@ -91,6 +91,15 @@ export default function App() {
             plans={MOCK_PRICING_PLANS}
             faqs={FAQ_ITEMS}
             onSubscribe={handleSubscribePlan}
+            showToast={showToast}
+          />
+        );
+      case 'admin':
+        return (
+          <AdminPanelPage 
+            transactions={transactions}
+            enrolledCourses={enrolledCourses}
+            courses={MOCK_COURSES}
             showToast={showToast}
           />
         );

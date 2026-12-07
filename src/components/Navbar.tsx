@@ -1,7 +1,7 @@
 import React from 'react';
 import { Persona } from '../types';
 import { PersonaSwitcher } from './PersonaSwitcher';
-import { Sparkles, Code2, BookOpen, Terminal, Crown, Flame } from 'lucide-react';
+import { Sparkles, Code2, BookOpen, Terminal, Crown, Flame, ShieldAlert } from 'lucide-react';
 import OrganizationServices from './OrganizationServices';
 
 interface NavbarProps {
@@ -18,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, perso
     { id: 'catalog', label: 'کورس‌ها و وایب‌ها', icon: BookOpen },
     { id: 'ide', label: 'کدنویس ابری DaniX', icon: Terminal },
     { id: 'pricing', label: 'خرید اشتراک', icon: Crown },
+    { id: 'admin', label: 'پنل مدیریت', icon: ShieldAlert },
   ];
 
   return (
