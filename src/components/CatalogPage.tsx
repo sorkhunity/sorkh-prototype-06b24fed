@@ -66,7 +66,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ courses = [], onSelect
             onClick={() => setSelectedCategory(cat.id)}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
               selectedCategory === cat.id
-                ? 'bg-[#113300] text-white shadow-md'
+                ? 'bg-[#0284C7] text-white shadow-md'
                 : 'bg-white/80 dark:bg-sky-950/40 text-sky-900 dark:text-sky-100 hover:bg-sky-100 border border-sky-200/50'
             }`}
           >
@@ -83,7 +83,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ courses = [], onSelect
           <p className="text-xs text-sky-600 mt-1">کلمه کلیدی دیگری را جستجو کنید یا فیلتر را تغییر دهید.</p>
           <button
             onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
-            className="mt-4 px-4 py-2 bg-[#113300] text-white text-xs font-bold rounded-xl shadow hover:bg-sky-700"
+            className="mt-4 px-4 py-2 bg-[#0284C7] text-white text-xs font-bold rounded-xl shadow hover:bg-sky-700"
           >
             مشاهده همه دوره‌ها
           </button>
@@ -121,7 +121,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ courses = [], onSelect
                 </div>
 
                 <div className="p-6 space-y-3">
-                  <h3 className="text-lg font-black text-sky-950 group-hover:text-[#113300] transition-colors line-clamp-1">
+                  <h3 className="text-lg font-black text-sky-950 group-hover:text-[#0284C7] transition-colors line-clamp-1">
                     {course.title}
                   </h3>
                   <p className="text-xs text-sky-700/80 leading-relaxed line-clamp-2">
@@ -149,7 +149,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ courses = [], onSelect
                     {course.studentsCount} هنرجو
                   </span>
                 </div>
-                <div className="flex items-center gap-1 text-[#113300] group-hover:translate-x-[-4px] transition-transform">
+                <div className="flex items-center gap-1 text-[#0284C7] group-hover:translate-x-[-4px] transition-transform">
                   <span>شروع یادگیری</span>
                   <ArrowLeft className="w-4 h-4" />
                 </div>
