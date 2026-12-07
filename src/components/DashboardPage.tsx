@@ -10,7 +10,9 @@ interface DashboardPageProps {
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ activePersona = {}, courses = [], onSelectCourse, onOpenIDE }) => {
-  const activeCourse = courses.find((c) => c.id === activePersona.activeCourseId) || courses[0];
+  const safePersona = activePersona || { id: 'danial', name: 'دانیال', age: 14, role: 'دانش‌آموز', avatar: '', bio: '', streak: 5, xp: 450, level: 'سطح ۱', activeCourseId: '' };
+  const safeCourses = Array.isArray(courses) ? courses : [];
+  const activeCourse = safeCourses.find((c) => c.id === safePersona.activeCourseId) || safeCourses[0] || { id: '1', title: 'پایتون', category: 'python', description: '', longDescription: '', level: 'beginner', duration: '۲ ساعت', lessonsCount: 5, rating: 5, studentsCount: 100, image: '', instructor: '' };
 
   return (
     <div className="space-y-8 pb-16">

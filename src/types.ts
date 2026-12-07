@@ -11,13 +11,29 @@ export interface Persona {
   activeCourseId: string;
 }
 
+export type CourseCategory = 'python' | 'ai' | 'telegram' | 'game';
+export type CourseLevel = 'beginner' | 'intermediate' | 'advanced';
+export type LessonType = 'video' | 'coding' | 'quiz';
+export type TransactionStatus = 'success' | 'failed';
+
+export const COURSE_LEVEL_LABELS: Record<CourseLevel, string> = {
+  beginner: 'مقدماتی',
+  intermediate: 'متوسط',
+  advanced: 'پیشرفته'
+};
+
+export const TRANSACTION_STATUS_LABELS: Record<TransactionStatus, string> = {
+  success: 'موفق',
+  failed: 'ناموفق'
+};
+
 export interface Course {
   id: string;
   title: string;
-  category: 'python' | 'ai' | 'telegram' | 'game';
+  category: CourseCategory;
   description: string;
   longDescription: string;
-  level: 'مقدماتی' | 'متوسط' | 'پیشرفته';
+  level: CourseLevel;
   duration: string;
   lessonsCount: number;
   rating: number;
@@ -35,7 +51,7 @@ export interface Lesson {
   duration: string;
   videoUrl?: string;
   completed: boolean;
-  type: 'video' | 'coding' | 'quiz';
+  type: LessonType;
   contentSnippet?: string;
 }
 
@@ -63,6 +79,6 @@ export interface Transaction {
   planName: string;
   amount: string;
   date: string;
-  status: 'موفق' | 'ناموفق';
+  status: TransactionStatus;
   personaName: string;
 }
