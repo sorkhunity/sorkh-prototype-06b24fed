@@ -1,3 +1,4 @@
+import OrganizationServices from "./OrganizationServices";
 import React from 'react';
 import { Persona } from '../types';
 import { PersonaSwitcher } from './PersonaSwitcher';
@@ -90,6 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab, perso
           );
         })}
       </div>
-    </header>
+    <OrganizationServices business={"آموزش هوش مصنوعی ساخت سیستم های هوشمند و"} />
+</header>
   );
 };
