@@ -17,7 +17,7 @@ export interface Course {
   category: 'python' | 'ai' | 'telegram' | 'game';
   description: string;
   longDescription: string;
-  level: 'مقدماتی' | 'متوسط' | 'پیشرفته';
+  level: 'beginner' | 'intermediate' | 'advanced';
   duration: string;
   lessonsCount: number;
   rating: number;
@@ -63,6 +63,6 @@ export interface Transaction {
   planName: string;
   amount: string;
   date: string;
-  status: 'موفق' | 'ناموفق';
+  status: 'success' | 'failed';
   personaName: string;
 }
